@@ -223,7 +223,7 @@ export const ContactSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
             ref={leftColRef}
-            className="glass-card p-5 space-y-4 flex flex-col justify-between will-change-transform"
+            className="glass-card p-5 space-y-4 flex flex-col justify-between"
           >
             <div>
               <h3 className="text-lg font-semibold mb-4">
@@ -263,7 +263,7 @@ export const ContactSection = () => {
 
           <div
             ref={rightColRef}
-            className="glass-card p-5 will-change-transform"
+            className="glass-card p-5"
           >
             <h3 className="text-lg font-semibold mb-4">
               Send a <span className="text-primary">Message</span>

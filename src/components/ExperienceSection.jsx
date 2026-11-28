@@ -70,7 +70,7 @@ export const ExperienceSection = () => {
 
         <article
           ref={(el) => (cardsRef.current[0] = el)}
-          className="rounded-2xl border border-border/50 bg-card/45 p-5 sm:p-6 text-left transition-all duration-300 hover:border-primary/40 hover:shadow-sm"
+          className="rounded-2xl border border-border/50 bg-card/45 p-5 sm:p-6 text-left transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-sm"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">
@@ -118,7 +118,7 @@ export const ExperienceSection = () => {
 
         <article
           ref={(el) => (cardsRef.current[1] = el)}
-          className="mt-4 rounded-2xl border border-border/50 bg-card/45 p-5 text-left transition-all duration-300 hover:border-primary/40 hover:shadow-sm sm:p-6"
+          className="mt-4 rounded-2xl border border-border/50 bg-card/45 p-5 text-left transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-sm sm:p-6"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">

@@ -100,10 +100,10 @@ const ProjectCard = ({ project }) => {
   return (
     <div
       ref={cardRef}
-      className="group relative flex flex-col h-full will-change-transform"
+      className="group relative flex flex-col h-full"
     >
-      <div className="relative aspect-video w-full rounded-xl border border-border/50 bg-[#16161a] p-2.5 overflow-hidden mb-4 group-hover:border-primary/40 transition-all duration-300">
-        <div className="w-full h-full rounded-lg border border-border/30 bg-[#0e0e11] overflow-hidden relative group-hover:shadow-lg transition-all duration-300">
+      <div className="relative aspect-video w-full rounded-xl border border-border/50 bg-[#16161a] p-2.5 overflow-hidden mb-4 group-hover:border-primary/40 transition-colors duration-300">
+        <div className="w-full h-full rounded-lg border border-border/30 bg-[#0e0e11] overflow-hidden relative group-hover:shadow-lg transition-shadow duration-300">
           <div className="h-5 w-full bg-[#1c1c21] border-b border-border/20 flex items-center px-2 gap-1 shrink-0 z-10 relative">
             <span className="w-1.5 h-1.5 rounded-full bg-red-500/80" />
             <span className="w-1.5 h-1.5 rounded-full bg-yellow-500/80" />
@@ -115,7 +115,7 @@ const ProjectCard = ({ project }) => {
                 ref={imageRef}
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover object-top transition-transform duration-500 will-change-transform"
+                className="w-full h-full object-cover object-top transition-transform duration-500"
                 loading="lazy"
               />
             ) : (
