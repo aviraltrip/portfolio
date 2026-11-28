@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +8,7 @@ export const ThemeToggle = () => {
     typeof document !== "undefined" &&
     document.documentElement.classList.contains("dark")
   );
+  const isTransitioningRef = useRef(false);
 
   useEffect(() => {
     const handleThemeChange = () => {
@@ -18,6 +19,8 @@ export const ThemeToggle = () => {
   }, []);
 
   const toggleTheme = (event) => {
+    if (isTransitioningRef.current) return;
+
     const root = document.documentElement;
     const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -42,18 +45,33 @@ export const ThemeToggle = () => {
       return;
     }
 
-    const x = event.clientX ?? window.innerWidth / 2;
-    const y = event.clientY ?? window.innerHeight / 2;
-    const r = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
+    const rect = event.currentTarget?.getBoundingClientRect();
+    const x =
+      event.clientX && event.clientX > 0
+        ? event.clientX
+        : rect
+          ? rect.left + rect.width / 2
+          : window.innerWidth / 2;
+    const y =
+      event.clientY && event.clientY > 0
+        ? event.clientY
+        : rect
+          ? rect.top + rect.height / 2
+          : window.innerHeight / 2;
+
+    const vw = Math.max(window.innerWidth, document.documentElement.clientWidth);
+    const vh = Math.max(
+      window.innerHeight,
+      document.documentElement.clientHeight,
+      window.visualViewport?.height || 0
     );
+    const r = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 20;
 
     root.style.setProperty("--x", `${x}px`);
     root.style.setProperty("--y", `${y}px`);
     root.style.setProperty("--r", `${r}px`);
 
-    root.classList.add("view-transitioning");
+    isTransitioningRef.current = true;
 
     const transition = document.startViewTransition(() => {
       flushSync(() => {
@@ -62,7 +80,7 @@ export const ThemeToggle = () => {
     });
 
     transition.finished.finally(() => {
-      root.classList.remove("view-transitioning");
+      isTransitioningRef.current = false;
       root.style.removeProperty("--x");
       root.style.removeProperty("--y");
       root.style.removeProperty("--r");
