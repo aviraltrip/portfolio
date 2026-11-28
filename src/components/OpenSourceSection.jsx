@@ -148,13 +148,13 @@ export const OpenSourceSection = () => {
         </div>
 
         <div ref={listRef} className="space-y-3.5">
-          {contributions.map((pr, index) => (
+          {contributions.map((pr) => (
             <a
-              key={index}
+              key={pr.url}
               href={pr.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-4 rounded-xl border border-border/40 bg-card/45 backdrop-blur-xs transition-all duration-300 hover:scale-[1.01] hover:border-primary/45 hover:shadow-sm group will-change-transform"
+              className="flex items-center justify-between p-4 rounded-xl border border-border/40 bg-card/45 backdrop-blur-xs transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.01] hover:border-primary/45 hover:shadow-sm group"
             >
               <div className="flex items-center gap-4 min-w-0">
                 <div className="p-2.5 rounded-lg bg-background/50 border border-border/50 text-muted-foreground group-hover:text-primary group-hover:border-primary/30 transition-colors duration-300 shrink-0">
