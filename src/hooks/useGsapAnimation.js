@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -13,101 +13,6 @@ export const useGsapContext = (callback, scopeRef, deps = []) => {
     const ctx = gsap.context(() => {
       callback({ prefersReducedMotion });
     }, scopeRef?.current || undefined);
-
-    return () => ctx.revert();
-  }, deps);
-};
-
-export const useScrollReveal = (
-  targetRef,
-  {
-    y = 30,
-    x = 0,
-    opacity = 0,
-    scale = 1,
-    duration = 0.85,
-    delay = 0,
-    stagger = 0,
-    start = "top 85%",
-    ease = "power3.out",
-    once = true,
-  } = {},
-  deps = []
-) => {
-  useEffect(() => {
-    if (!targetRef.current) return;
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      gsap.set(targetRef.current, { opacity: 1, y: 0, x: 0, scale: 1 });
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      const el = targetRef.current;
-      const targets =
-        el.getAttribute?.("data-reveal-group") !== null
-          ? el.children
-          : el;
-
-      gsap.from(targets, {
-        y,
-        x,
-        opacity,
-        scale,
-        duration,
-        delay,
-        stagger: stagger || 0,
-        ease,
-        scrollTrigger: {
-          trigger: el,
-          start,
-          toggleActions: once ? "play none none none" : "play none none reverse",
-          markers: false,
-        },
-      });
-    });
-
-    return () => ctx.revert();
-  }, deps);
-};
-
-export const useParallax = (
-  targetRef,
-  {
-    yPercent = 15,
-    xPercent = 0,
-    start = "top bottom",
-    end = "bottom top",
-    scrub = 1.2,
-  } = {},
-  deps = []
-) => {
-  useEffect(() => {
-    if (!targetRef.current) return;
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.to(targetRef.current, {
-        yPercent,
-        xPercent,
-        ease: "none",
-        scrollTrigger: {
-          trigger: targetRef.current,
-          start,
-          end,
-          scrub,
-        },
-      });
-    });
 
     return () => ctx.revert();
   }, deps);
@@ -149,5 +54,5 @@ export const useMagnetic = (ref, strength = 0.3) => {
       el.removeEventListener("mousemove", handleMouseMove);
       el.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [strength]);
+  }, [ref, strength]);
 };
