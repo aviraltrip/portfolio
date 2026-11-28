@@ -152,9 +152,9 @@
   }
 
   .dark {
-    --background: 240 10% 6%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 6%;
+    --card: 0 0% 0%;
     --primary: 215 95% 62.5%;
     --primary-foreground: 210 40% 98%;
     --border: 240 5.9% 15%;
@@ -409,7 +409,7 @@
 }
 
 ::view-transition-new(root) {
-  animation: circle-reveal 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: circle-reveal 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   mix-blend-mode: normal;
   z-index: 9999;
   will-change: clip-path;
@@ -424,6 +424,31 @@
   }
 }
 
-.view-transitioning * {
-  transition: none !important;
+@media (max-width: 767px) {
+  ::view-transition-old(root) {
+    animation: fade-out-theme 250ms ease forwards;
+  }
+
+  ::view-transition-new(root) {
+    animation: fade-in-theme 250ms ease forwards;
+    will-change: opacity;
+  }
+
+  @keyframes fade-in-theme {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out-theme {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
 }
