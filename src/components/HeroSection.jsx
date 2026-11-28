@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
-import { useGsapContext, useParallax, useMagnetic } from "@/hooks/useGsapAnimation";
+import { useGsapContext, useMagnetic } from "@/hooks/useGsapAnimation";
 
 const GitHubLogo = ({ size = 13 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -72,27 +72,30 @@ export const HeroSection = () => {
   const [visible, setVisible] = useState(true);
 
   const heroRef = useRef(null);
-  const glowRef = useRef(null);
   const avatarWrapperRef = useRef(null);
   const infoRef = useRef(null);
   const bioRef = useRef(null);
   const socialsRef = useRef(null);
-
-  useParallax(glowRef, { yPercent: 30, scrub: 1.2 });
 
   useMagnetic(avatarWrapperRef, 0.2);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setVisible(false);
-      setTimeout(() => {
-        setIndex((prevIndex) => (prevIndex + 1) % titles.length);
-        setVisible(true);
-      }, 350);
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [titles.length]);
+  }, []);
+
+  useEffect(() => {
+    if (visible) return;
+    const timeoutId = setTimeout(() => {
+      setIndex((prevIndex) => (prevIndex + 1) % titles.length);
+      setVisible(true);
+    }, 350);
+
+    return () => clearTimeout(timeoutId);
+  }, [visible, titles.length]);
 
   useGsapContext(
     ({ prefersReducedMotion }) => {
@@ -134,18 +137,12 @@ export const HeroSection = () => {
       ref={heroRef}
       className="scroll-mt-20 pt-32 pb-10 px-4 max-w-3xl mx-auto z-10 relative"
     >
-      <div
-        ref={glowRef}
-        aria-hidden="true"
-        className="absolute top-16 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-primary/10 rounded-full blur-[110px] pointer-events-none -z-10"
-      />
-
       <div className="space-y-8 text-left">
         <div className="flex items-center gap-5">
-          <div ref={avatarWrapperRef} className="relative group shrink-0 will-change-transform">
-            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-indigo-500 to-purple-600 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-500" />
+          <div ref={avatarWrapperRef} className="relative group shrink-0">
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-indigo-500 to-purple-600 rounded-full blur opacity-25 group-hover:opacity-75 transition-opacity duration-500" />
             
-            <div className="relative w-20 h-20 rounded-full overflow-hidden bg-neutral-950 dark:bg-zinc-900 border border-white/10 dark:border-zinc-800/80 shadow-xl shadow-black/20 transition-all duration-300 group-hover:scale-105">
+            <div className="relative w-20 h-20 rounded-full overflow-hidden bg-neutral-950 dark:bg-zinc-900 border border-white/10 dark:border-zinc-800/80 shadow-xl shadow-black/20 transition-transform duration-300 group-hover:scale-105">
               <img
                 src="https://github.com/aviraltrip.png"
                 alt="Aviral Tripathi"
@@ -186,7 +183,7 @@ export const HeroSection = () => {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/50 bg-card/45 hover:bg-secondary/40 hover:scale-105 transition-all duration-300 text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/45"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/50 bg-card/45 hover:bg-secondary/40 hover:scale-105 transition-[transform,colors,border-color,background-color] duration-300 text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/45"
               >
                 <Icon size={13} />
                 <span>{label}</span>
