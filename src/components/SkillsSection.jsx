@@ -107,12 +107,6 @@ const skillIcons = {
   "JavaScript": JavaScriptLogo,
 };
 
-const categoryGlow = {
-  frontend: "hover:border-primary/40 hover:shadow-sm",
-  backend: "hover:border-primary/40 hover:shadow-sm",
-  tools: "hover:border-primary/40 hover:shadow-sm",
-};
-
 const skills = [
   { name: "JavaScript", category: "frontend" },
   { name: "TypeScript", category: "frontend" },
@@ -136,14 +130,6 @@ const skills = [
   { name: "Vercel", category: "tools" },
   { name: "VS Code", category: "tools" },
 ];
-
-const categories = ["all", "frontend", "backend", "tools"];
-
-const categoryColors = {
-  frontend: "bg-primary/10 border-primary/20 text-primary",
-  backend: "bg-primary/10 border-primary/20 text-primary",
-  tools: "bg-primary/10 border-primary/20 text-primary",
-};
 
 export const SkillsSection = () => {
   const sectionRef = useRef(null);

@@ -22,7 +22,7 @@ export const Footer = () => {
         <a
           href="#hero"
           onClick={handleBackToTop}
-          className="inline-flex items-center justify-center rounded-full bg-primary/10 p-2.5 text-primary transition-all duration-300 hover:bg-primary/20 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background group"
+          className="inline-flex items-center justify-center rounded-full bg-primary/10 p-2.5 text-primary transition-[transform,background-color] duration-300 hover:bg-primary/20 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background group"
           aria-label="Back to top"
         >
           <ArrowUp size={18} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
