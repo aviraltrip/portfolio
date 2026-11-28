@@ -39,20 +39,21 @@ export const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    const observers = [];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+
     navItems.forEach(({ id }) => {
       const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveSection(id);
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-      );
-      obs.observe(el);
-      observers.push(obs);
+      if (el) observer.observe(el);
     });
-    return () => observers.forEach((o) => o.disconnect());
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -111,7 +112,7 @@ export const Navbar = () => {
               >
                 <span>{item.name}</span>
                 {isActive && (
-                  <span className="absolute bottom-2 left-3.5 right-3.5 h-[2px] bg-primary rounded-full transition-all duration-300" />
+                  <span className="absolute bottom-2 left-3.5 right-3.5 h-[2px] bg-primary rounded-full transition-[opacity,transform] duration-300" />
                 )}
               </a>
             );
