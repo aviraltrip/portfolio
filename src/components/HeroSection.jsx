@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from "react";
+import { Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
 import { useGsapContext, useMagnetic } from "@/hooks/useGsapAnimation";
+import { useCopyEmail } from "@/hooks/useCopyEmail";
 
 const GitHubLogo = ({ size = 13 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -70,6 +72,7 @@ export const HeroSection = () => {
   ];
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
+  const { copied, copyEmail } = useCopyEmail();
 
   const heroRef = useRef(null);
   const avatarWrapperRef = useRef(null);
@@ -189,6 +192,14 @@ export const HeroSection = () => {
                 <span>{label}</span>
               </a>
             ))}
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/50 bg-card/45 hover:bg-secondary/40 hover:scale-105 transition-[transform,colors,border-color,background-color] duration-300 text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/45 cursor-pointer"
+            >
+              {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+              <span>{copied ? "Copied!" : "Copy Email"}</span>
+            </button>
           </div>
         </div>
       </div>

@@ -1,10 +1,13 @@
 import {
+  Check,
+  Copy,
   Mail,
   MapPin,
   Send,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { useCopyEmail } from "@/hooks/useCopyEmail";
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
 import gsap from "gsap";
@@ -90,6 +93,7 @@ const FloatingTextarea = ({ id, name, label, rows = 4, required }) => {
 
 export const ContactSection = () => {
   const { toast } = useToast();
+  const { copied, copyEmail, email } = useCopyEmail();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useRef();
 
@@ -235,14 +239,24 @@ export const ContactSection = () => {
                   <div className="p-2.5 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300 shrink-0">
                     <Mail className="h-4 w-4 text-primary" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wide mb-0.5">Email</p>
-                    <a
-                      href="mailto:aviraltripathi25@gmail.com"
-                      className="text-sm font-medium hover:text-primary transition-colors duration-200"
-                    >
-                      aviraltripathi25@gmail.com
-                    </a>
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={`mailto:${email}`}
+                        className="text-sm font-medium hover:text-primary transition-colors duration-200 truncate"
+                      >
+                        {email}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        aria-label="Copy email address"
+                        className="p-1.5 rounded-md border border-border/50 bg-background/50 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors duration-200 shrink-0 cursor-pointer"
+                      >
+                        {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -253,7 +267,7 @@ export const ContactSection = () => {
                   <div>
                     <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wide mb-0.5">Location</p>
                     <span className="text-sm font-medium">
-                      Greater Noida, Uttar Pradesh, India
+                      New Delhi, India
                     </span>
                   </div>
                 </div>
