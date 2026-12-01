@@ -93,7 +93,7 @@ export const ThemeToggle = () => {
       aria-label="Toggle theme"
       className={cn(
         "p-2 rounded-full bg-card shadow-md",
-        "transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary",
+        "transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
         "hover:bg-card/80"
       )}
     >
