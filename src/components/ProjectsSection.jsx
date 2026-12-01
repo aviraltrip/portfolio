@@ -17,6 +17,17 @@ const projects = [
     featured: true,
   },
   {
+    id: 5,
+    title: "Son of Aviral - CP Coach",
+    description:
+      "Multi-agent Codeforces coach that analyzes submission history to target weak tags, delivers spoiler-free 3-tier hints, and runs sandboxed judging with differential fuzzing.",
+    image: "/projects/cp-coach.png",
+    tags: ["LangGraph", "Python", "Gemini", "Streamlit"],
+    demoUrl: "https://son-of-aviral-cp-coach.streamlit.app/",
+    githubUrl: "https://github.com/aviraltrip/Son-of-Aviral-CP-Coach",
+    featured: true,
+  },
+  {
     id: 2,
     title: "PulsePoint - AI Family Health Network",
     description:
