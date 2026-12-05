@@ -1,4 +1,11 @@
-import { Activity, ArrowUpRight, BarChart3, Link2, Route, Terminal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import {
+  ClashRoyaleLogo,
+  CpCoachLogo,
+  PulsePointLogo,
+  ResQRouteLogo,
+  UrlShortenerLogo,
+} from "./ProjectLogos";
 
 const projects = [
   {
@@ -9,7 +16,7 @@ const projects = [
     tags: ["Next.js", "TypeScript", "AI Triage", "Twilio"],
     demoUrl: "https://res-q-route-psi.vercel.app/",
     githubUrl: "https://github.com/aviraltrip/ResQRoute",
-    icon: Route,
+    logo: ResQRouteLogo,
   },
   {
     id: 5,
@@ -19,7 +26,7 @@ const projects = [
     tags: ["LangGraph", "Python", "Gemini", "Streamlit"],
     demoUrl: "https://son-of-aviral-cp-coach.streamlit.app/",
     githubUrl: "https://github.com/aviraltrip/Son-of-Aviral-CP-Coach",
-    icon: Terminal,
+    logo: CpCoachLogo,
   },
   {
     id: 2,
@@ -29,7 +36,7 @@ const projects = [
     tags: ["Python", "FastAPI", "LightGBM", "RAG"],
     demoUrl: "https://pulsepoint-zeta.vercel.app/",
     githubUrl: "https://github.com/aviraltrip/AIML-MedAI",
-    icon: Activity,
+    logo: PulsePointLogo,
   },
   {
     id: 3,
@@ -39,7 +46,7 @@ const projects = [
     tags: ["Python", "Scikit-Learn", "MLP"],
     demoUrl: "https://cr-analytics-five.vercel.app/",
     githubUrl: "https://github.com/aviraltrip/CR_ML_Analytics",
-    icon: BarChart3,
+    logo: ClashRoyaleLogo,
   },
   {
     id: 4,
@@ -48,7 +55,7 @@ const projects = [
       "Production-oriented URL shortener built with Go and Fiber, using PostgreSQL for link metadata and Redis for caching, rate limiting, and click tracking.",
     tags: ["Go", "Fiber", "PostgreSQL", "Redis"],
     githubUrl: "https://github.com/aviraltrip/URL-Shortener",
-    icon: Link2,
+    logo: UrlShortenerLogo,
   },
 ];
 
@@ -61,14 +68,14 @@ export const ProjectsSection = () => {
 
       <div className="rows">
         {projects.map((project) => {
-          const Icon = project.icon;
+          const Logo = project.logo;
           const primaryUrl = project.demoUrl || project.githubUrl;
 
           return (
             <article key={project.id}>
               <div className="row">
-                <div className="tile">
-                  <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
+                <div className="tile p-1.5">
+                  <Logo className="h-7 w-7" />
                 </div>
 
                 <div className="what flex flex-wrap items-center gap-x-2.5 gap-y-1">
