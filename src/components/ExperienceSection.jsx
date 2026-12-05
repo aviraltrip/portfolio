@@ -9,7 +9,7 @@ const experiences = [
     url: "https://www.nyrock.co/",
     logo: "/nyrock-icon.png",
     location: "Remote",
-    period: "sep 2026 – present",
+    period: "Sep 2026 – present",
     points: [],
   },
   {
@@ -19,7 +19,7 @@ const experiences = [
     url: "https://www.golfai.in/",
     logo: "/golfai-icon.png",
     location: "IIT Delhi",
-    period: "jul 2026 – aug 2026",
+    period: "Jul 2026 – Aug 2026",
     points: [
       "Evaluated the Club Admin, Starter, and Player portals through manual testing and Playwright-based automation, covering end-to-end user journeys, authentication flows, permission checks, and core business logic.",
       "Documented issues across security, UX, and workflow reliability in a consolidated QA report, helping identify product gaps before release and improve stability and user experience.",
@@ -89,7 +89,7 @@ export const ExperienceSection = () => {
                   <p className="text-sm text-[var(--ink-3)] mt-0.5">{exp.location}</p>
                 </div>
 
-                <div className="when lowercase">{exp.period}</div>
+                <div className="when">{exp.period}</div>
               </div>
 
               {hasPoints && isOpen && (
