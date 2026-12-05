@@ -9,7 +9,7 @@ const experiences = [
     url: "https://www.nyrock.co/",
     logo: "/nyrock-icon.png",
     location: "Remote",
-    period: "Sep 2026 – present",
+    period: "Sep 2026 – Present",
     points: [],
   },
   {
