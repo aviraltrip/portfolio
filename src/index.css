@@ -506,3 +506,92 @@ html.dark {
     }
   }
 }
+
+/* Minimal editorial layout primitives */
+.page-bar {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 0.75rem 2.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sheet {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 3.5rem 2.5rem 0.5rem;
+}
+
+.block {
+  margin-top: 3.5rem;
+  scroll-margin-top: 2rem;
+}
+
+.home-h {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-transform: lowercase;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+
+.home-h .tilde {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.home-name {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.role {
+  font-size: 0.875rem;
+  color: var(--ink-3);
+  margin-top: 0.25rem;
+}
+
+.lede {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 65ch;
+  text-wrap: pretty;
+  margin-top: 1.25rem;
+}
+
+.foot {
+  border-top: 1px solid var(--line);
+  margin-top: 4rem;
+}
+
+.foot-inner {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 2.5rem 2.5rem 1.5rem;
+}
+
+@media (max-width: 639px) {
+  .page-bar {
+    padding: 0.75rem 1rem 0;
+  }
+
+  .sheet {
+    padding: 2.25rem 1rem 0.5rem;
+  }
+
+  .home-name {
+    font-size: 1.75rem;
+  }
+
+  .foot-inner {
+    padding: 2rem 1rem 1.5rem;
+  }
+}
