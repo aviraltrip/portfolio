@@ -99,7 +99,6 @@ export const ContactSection = () => {
       <form
         ref={form}
         onSubmit={handleSubmit}
-        className="space-y-3"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -148,7 +147,7 @@ export const ContactSection = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cta-pill cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          className="cta-pill mt-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <span>{isSubmitting ? "Sending..." : "Send message"}</span>
           <ArrowRight size={14} />
