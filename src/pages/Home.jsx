@@ -4,6 +4,7 @@ import { ExperienceSection } from "../components/ExperienceSection";
 import { SkillsSection } from "../components/SkillsSection";
 import { ProjectsSection } from "../components/ProjectsSection";
 import { OpenSourceSection } from "../components/OpenSourceSection";
+import { RecognitionSection } from "../components/RecognitionSection";
 import { ContactSection } from "../components/ContactSection";
 import { Footer } from "../components/Footer";
 import { NekoCat } from "../components/NekoCat";
@@ -19,6 +20,7 @@ export const Home = () => {
         <SkillsSection />
         <ProjectsSection />
         <OpenSourceSection />
+        <RecognitionSection />
         <ContactSection />
       </main>
       <Footer />

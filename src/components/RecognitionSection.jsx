@@ -1,0 +1,45 @@
+import { Trophy } from "lucide-react";
+
+const recognitions = [
+  {
+    id: "hack-karnataka",
+    title: "Hack Karnataka",
+    award: "Winner",
+    summary: "Winner at the Hack Karnataka hackathon.",
+  },
+  {
+    id: "medai-pleiades",
+    title: "MedAI Hackathon",
+    award: "Pleiades '26 · Winner",
+    summary: "Winner at the MedAI Hackathon, Pleiades '26.",
+  },
+];
+
+export const RecognitionSection = () => {
+  return (
+    <section id="recognition" className="block">
+      <h2 className="home-h">
+        <span className="tilde">~/</span>recognition
+      </h2>
+
+      <div className="rows rows-tight">
+        {recognitions.map((item) => (
+          <article key={item.id}>
+            <div className="row">
+              <div className="tile">
+                <Trophy size={16} strokeWidth={1.75} aria-hidden="true" />
+              </div>
+
+              <div className="what">
+                <span>{item.title}</span>
+                <span className="what-sub"> · {item.award}</span>
+              </div>
+            </div>
+
+            <p className="row-note">{item.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+};
