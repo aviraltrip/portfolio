@@ -1,6 +1,9 @@
+import { ArrowRight, Check, Copy } from "lucide-react";
 import { ResumeButton } from "./ResumeButton";
+import { EMAIL_ADDRESS, useCopyEmail } from "@/hooks/useCopyEmail";
 
 export const HeroSection = () => {
+  const { copied, copyEmail } = useCopyEmail();
   return (
     <section id="hero" className="scroll-mt-8">
       <div className="flex items-center gap-4">
@@ -72,6 +75,32 @@ export const HeroSection = () => {
           </a>
           , or read my <ResumeButton variant="inline" />.
         </p>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-2.5">
+        <a href={`mailto:${EMAIL_ADDRESS}`} className="cta-pill">
+          <span>Email me</span>
+          <ArrowRight size={14} />
+        </a>
+
+        <button
+          type="button"
+          onClick={copyEmail}
+          aria-label={copied ? "Email copied" : "Copy email address"}
+          title={copied ? "Copied!" : `Copy ${EMAIL_ADDRESS}`}
+          className="tile cursor-pointer hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+        >
+          {copied ? (
+            <Check size={15} style={{ color: "var(--success)" }} />
+          ) : (
+            <Copy size={15} />
+          )}
+        </button>
+
+        <span className="status-pill">
+          <span className="status-dot" aria-hidden="true" />
+          <span>Open to work · India</span>
+        </span>
       </div>
     </section>
   );
