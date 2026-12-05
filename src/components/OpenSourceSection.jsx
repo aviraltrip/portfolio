@@ -1,7 +1,4 @@
-import { useRef } from "react";
-import { GitPullRequest, GitMerge, ArrowRight } from "lucide-react";
-import gsap from "gsap";
-import { useGsapContext } from "@/hooks/useGsapAnimation";
+import { ArrowUpRight, GitMerge, GitPullRequest } from "lucide-react";
 
 const contributions = [
   {
@@ -9,193 +6,101 @@ const contributions = [
     repo: "ujjwalv01/releaseproof",
     number: 223,
     status: "merged",
-    url: "https://github.com/ujjwalv01/releaseproof/pull/223"
+    url: "https://github.com/ujjwalv01/releaseproof/pull/223",
   },
   {
     title: "fix(state): revert context and delete snapshot on step cancellation",
     repo: "PicadoLabs/build-with-ai",
     number: 167,
     status: "merged",
-    url: "https://github.com/PicadoLabs/build-with-ai/pull/167"
+    url: "https://github.com/PicadoLabs/build-with-ai/pull/167",
   },
   {
     title: "feat: add human-readable __str__ format for CheckResult and Trace (#61)",
     repo: "LUC-AI4FM/tlakit",
     number: 71,
     status: "merged",
-    url: "https://github.com/LUC-AI4FM/tlakit/pull/71"
+    url: "https://github.com/LUC-AI4FM/tlakit/pull/71",
   },
   {
     title: "fix: add --version option to CLI",
     repo: "LUC-AI4FM/tlakit",
     number: 99,
     status: "merged",
-    url: "https://github.com/LUC-AI4FM/tlakit/pull/99"
+    url: "https://github.com/LUC-AI4FM/tlakit/pull/99",
   },
   {
     title: "test(examples): add offline smoke test for run_demo.py (#136)",
     repo: "MarcoPorcellato/logseq-matryca-parser",
     number: 146,
     status: "merged",
-    url: "https://github.com/MarcoPorcellato/logseq-matryca-parser/pull/146"
+    url: "https://github.com/MarcoPorcellato/logseq-matryca-parser/pull/146",
   },
   {
     title: "fix: simplify check.sh using POSIX shell parameter expansion",
     repo: "LUC-AI4FM/tlakit",
     number: 115,
     status: "merged",
-    url: "https://github.com/LUC-AI4FM/tlakit/pull/115"
+    url: "https://github.com/LUC-AI4FM/tlakit/pull/115",
   },
   {
     title: "fix: normalize punctuation-delimited meaning initials",
     repo: "EricSpencer00/abbreviation-maker",
     number: 7,
     status: "open",
-    url: "https://github.com/EricSpencer00/abbreviation-maker/pull/7"
-  }
+    url: "https://github.com/EricSpencer00/abbreviation-maker/pull/7",
+  },
 ];
 
 export const OpenSourceSection = () => {
-  const sectionRef = useRef(null);
-  const headerRef = useRef(null);
-  const listRef = useRef(null);
-  const footerLinkRef = useRef(null);
-
-  useGsapContext(
-    ({ prefersReducedMotion }) => {
-      if (prefersReducedMotion) return;
-
-      if (headerRef.current) {
-        gsap.fromTo(
-          Array.from(headerRef.current.children),
-          { y: 22, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.1,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: "top 92%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      }
-
-      if (listRef.current) {
-        const items = Array.from(listRef.current.children);
-        gsap.fromTo(
-          items,
-          { y: 25, opacity: 0, scale: 0.98 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.65,
-            stagger: 0.07,
-            ease: "power2.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: listRef.current,
-              start: "top 92%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      }
-
-      if (footerLinkRef.current) {
-        gsap.fromTo(
-          footerLinkRef.current,
-          { y: 15, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            ease: "power2.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: footerLinkRef.current,
-              start: "top 95%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      }
-    },
-    sectionRef,
-    []
-  );
-
   return (
-    <section
-      id="opensource"
-      ref={sectionRef}
-      className="pt-12 pb-12 px-4 relative overflow-hidden"
-    >
-      <div className="container mx-auto max-w-3xl relative z-10">
-        <div ref={headerRef}>
-          <h2 className="section-heading">
-            Open <span className="text-gradient">Source</span>
-          </h2>
+    <section id="open-source" className="block">
+      <h2 className="home-h">
+        <span className="tilde">~/</span>open-source
+      </h2>
 
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto -mt-6">
-            Contributing to open source lately: API systems, web architectures, and production bug fixes.
-          </p>
-        </div>
-
-        <div ref={listRef} className="space-y-3.5">
-          {contributions.map((pr) => (
+      <div className="rows rows-tight">
+        {contributions.map((pr) => {
+          const isMerged = pr.status === "merged";
+          return (
             <a
-              key={pr.url}
+              key={`${pr.repo}-${pr.number}`}
               href={pr.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-4 rounded-xl border border-border/40 bg-card/45 backdrop-blur-xs transition-[transform,border-color,box-shadow] duration-300 hover:scale-[1.01] hover:border-primary/45 hover:shadow-sm group"
+              className="row group"
             >
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="p-2.5 rounded-lg bg-background/50 border border-border/50 text-muted-foreground group-hover:text-primary group-hover:border-primary/30 transition-colors duration-300 shrink-0">
-                  {pr.status === "merged" ? (
-                    <GitMerge size={18} className="text-muted-foreground group-hover:text-primary transition-colors" />
-                  ) : (
-                    <GitPullRequest size={18} className="text-muted-foreground group-hover:text-primary transition-colors" />
-                  )}
-                </div>
-                <div className="text-left min-w-0">
-                  <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors leading-snug truncate">
-                    {pr.title}
-                  </h4>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {pr.repo} &middot; #{pr.number}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-border/50 text-xs font-medium text-foreground/80 bg-background/40 capitalize shrink-0 ml-3">
-                {pr.status === "merged" ? (
-                  <GitMerge size={12} className="text-muted-foreground group-hover:text-primary transition-colors" />
+              <div className="tile group-hover:text-[var(--ink)]">
+                {isMerged ? (
+                  <GitMerge size={16} strokeWidth={1.75} aria-hidden="true" />
                 ) : (
-                  <GitPullRequest size={12} className="text-muted-foreground group-hover:text-primary transition-colors" />
+                  <GitPullRequest size={16} strokeWidth={1.75} aria-hidden="true" />
+                )}
+              </div>
+
+              <div className="min-w-0">
+                <div className="what truncate group-hover:underline underline-offset-4 decoration-[var(--line-strong)]">
+                  {pr.title}
+                </div>
+                <p className="text-sm text-[var(--ink-3)] mt-0.5">
+                  {pr.repo} · #{pr.number}
+                </p>
+              </div>
+
+              <div className="when inline-flex items-center gap-1.5">
+                {isMerged && (
+                  <span
+                    className="inline-block h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: "var(--success)" }}
+                    aria-hidden="true"
+                  />
                 )}
                 <span>{pr.status}</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
               </div>
             </a>
-          ))}
-        </div>
-
-        <div ref={footerLinkRef} className="mt-12 text-center">
-          <a
-            href="https://github.com/aviraltrip"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300 group"
-          >
-            See all contributions on GitHub
-            <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
-          </a>
-        </div>
+          );
+        })}
       </div>
     </section>
   );
