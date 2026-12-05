@@ -36,7 +36,7 @@ export const HeroSection = () => {
               onClick={copyEmail}
               aria-label={copied ? "Email copied" : "Copy email address"}
               title={copied ? "Copied!" : `Copy ${EMAIL_ADDRESS}`}
-              className="inline-flex items-center text-[var(--ink-3)] hover:text-[var(--ink)] cursor-pointer"
+              className="inline-flex items-center justify-center rounded-md p-1.5 -m-1.5 text-[var(--ink-3)] hover:text-[var(--ink)] cursor-pointer"
             >
               {copied ? (
                 <Check size={13} style={{ color: "var(--success)" }} />

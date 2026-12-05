@@ -39,7 +39,7 @@ export const Footer = () => {
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                className="hover:text-[var(--ink)] transition-colors"
+                className="py-0.5 hover:text-[var(--ink)] transition-colors"
               >
                 {link.label}
               </a>
@@ -47,7 +47,7 @@ export const Footer = () => {
             <button
               type="button"
               onClick={handleBackToTop}
-              className="inline-flex items-center gap-1 text-left hover:text-[var(--ink)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 py-0.5 text-left hover:text-[var(--ink)] transition-colors cursor-pointer"
             >
               <ArrowUp size={13} aria-hidden="true" />
               <span>Top</span>
