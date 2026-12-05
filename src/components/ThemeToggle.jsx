@@ -1,7 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
-import { cn } from "@/lib/utils";
 
 export const ThemeToggle = () => {
   const [isDarkMode, setIsDarkMode] = useState(() =>
@@ -89,19 +88,12 @@ export const ThemeToggle = () => {
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
       aria-label="Toggle theme"
-      className={cn(
-        "p-2 rounded-full bg-card shadow-md",
-        "transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-        "hover:bg-card/80"
-      )}
+      className="tile cursor-pointer hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
     >
-      {isDarkMode ? (
-        <Sun className="h-5 w-5 text-yellow-300" />
-      ) : (
-        <Moon className="h-5 w-5 text-blue-900" />
-      )}
+      {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   );
 };
