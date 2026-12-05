@@ -1,8 +1,7 @@
-import { Trophy } from "lucide-react";
-
 const recognitions = [
   {
     id: "hack-karnataka",
+    index: "01",
     title: "Hack Karnataka",
     award: "Winner",
     summary:
@@ -10,6 +9,7 @@ const recognitions = [
   },
   {
     id: "medai-pleiades",
+    index: "02",
     title: "MedAI Hackathon",
     award: "Pleiades '26 · Winner",
     summary:
@@ -28,8 +28,8 @@ export const RecognitionSection = () => {
         {recognitions.map((item) => (
           <article key={item.id}>
             <div className="row">
-              <div className="tile">
-                <Trophy size={16} strokeWidth={1.75} aria-hidden="true" />
+              <div className="tile font-mono text-xs font-medium text-[var(--ink-3)]" aria-hidden="true">
+                {item.index}
               </div>
 
               <div className="what">
