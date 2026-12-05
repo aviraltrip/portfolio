@@ -75,49 +75,14 @@ html.dark {
 }
 
 @layer base {
-  :root {
-    --background: 240 20% 96%;
-    --foreground: 0 0% 0%;
-    --card: 0 0% 100%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --border: 240 5.9% 90%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 0 0% 0%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --input: 240 5.9% 90%;
-    --ring: 221.2 83.2% 53.3%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-  }
-
-  .dark {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 0%;
-    --primary: 215 95% 62.5%;
-    --primary-foreground: 210 40% 98%;
-    --border: 240 5.9% 15%;
-
-    --secondary: 240 5.9% 10%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 5.9% 10%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --input: 240 5.9% 15%;
-    --ring: 215 95% 62.5%;
-
-    --destructive: 0 63% 45%;
-    --destructive-foreground: 0 0% 100%;
-  }
-
   * {
     @apply border-border;
   }
 
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   html.lenis,
