@@ -54,11 +54,11 @@ export const ContactSection = () => {
         <span className="tilde">~/</span>contact
       </h2>
 
-      <p className="text-[0.9375rem] leading-relaxed text-[var(--ink-2)] max-w-[65ch] mb-6">
+      <p className="text-[0.9375rem] leading-relaxed text-[var(--ink-2)] max-w-[65ch] mb-4">
         Have a project in mind or want to collaborate? Reach out directly or send a message below.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
         <div className="row">
           <div className="tile">
             <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -99,11 +99,11 @@ export const ContactSection = () => {
       <form
         ref={form}
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5"
+        className="space-y-3"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label htmlFor="user_name" className="block text-xs text-[var(--ink-3)] mb-1.5">
+            <label htmlFor="user_name" className="block text-xs text-[var(--ink-3)] mb-1">
               Name
             </label>
             <input
@@ -112,12 +112,12 @@ export const ContactSection = () => {
               name="name"
               required
               placeholder="Your name"
-              className="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--line-strong)] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--line-strong)] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="user_email" className="block text-xs text-[var(--ink-3)] mb-1.5">
+            <label htmlFor="user_email" className="block text-xs text-[var(--ink-3)] mb-1">
               Email
             </label>
             <input
@@ -126,22 +126,22 @@ export const ContactSection = () => {
               name="email"
               required
               placeholder="you@example.com"
-              className="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--line-strong)] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--line-strong)] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-xs text-[var(--ink-3)] mb-1.5">
+          <label htmlFor="message" className="block text-xs text-[var(--ink-3)] mb-1">
             Message
           </label>
           <textarea
             id="message"
             name="message"
             required
-            rows={4}
+            rows={3}
             placeholder="Write your message..."
-            className="w-full resize-none rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--line-strong)] focus:outline-none"
+            className="w-full resize-none rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--line-strong)] focus:outline-none"
           />
         </div>
 
