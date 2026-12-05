@@ -2,12 +2,6 @@ import { Layout, Server, Wrench } from "lucide-react";
 
 const skillGroups = [
   {
-    id: "frontend",
-    title: "Frontend",
-    icon: Layout,
-    items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
-  },
-  {
     id: "backend",
     title: "Backend & AI",
     icon: Server,
@@ -30,6 +24,12 @@ const skillGroups = [
     title: "Tools & Testing",
     icon: Wrench,
     items: ["Git/GitHub", "Playwright", "Postman", "Vercel", "VS Code"],
+  },
+  {
+    id: "frontend",
+    title: "Frontend",
+    icon: Layout,
+    items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
   },
 ];
 
