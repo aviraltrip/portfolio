@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { ResumeButton } from "./ResumeButton";
 import { EMAIL_ADDRESS, useCopyEmail } from "@/hooks/useCopyEmail";
 
@@ -23,12 +23,29 @@ export const HeroSection = () => {
 
       <div className="lede space-y-3">
         <p>
-          Full-stack &amp; AI developer building modern web apps, multi-agent systems, and
-          open-source developer tools. I work across frontend, backend, and LLM workflows with
-          Next.js, React, Python, Go, FastAPI, LangChain, PostgreSQL, and Redis.
+          I build modern web apps, multi-agent systems, and the tools around them. I enjoy working
+          across full-stack engineering, LLM workflows, and contributing to open-source projects.
         </p>
         <p>
-          Find me on{" "}
+          <span className="inline-flex items-center gap-1.5">
+            <a href={`mailto:${EMAIL_ADDRESS}`} className="inline-link">
+              Email me
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              aria-label={copied ? "Email copied" : "Copy email address"}
+              title={copied ? "Copied!" : `Copy ${EMAIL_ADDRESS}`}
+              className="inline-flex items-center text-[var(--ink-3)] hover:text-[var(--ink)] cursor-pointer"
+            >
+              {copied ? (
+                <Check size={13} style={{ color: "var(--success)" }} />
+              ) : (
+                <Copy size={13} />
+              )}
+            </button>
+          </span>
+          , or find me on{" "}
           <a
             href="https://github.com/aviraltrip"
             target="_blank"
@@ -63,8 +80,8 @@ export const HeroSection = () => {
             className="inline-link"
           >
             Codeforces
-          </a>
-          , and{" "}
+          </a>{" "}
+          and{" "}
           <a
             href="https://leetcode.com/u/aviraltrip/"
             target="_blank"
@@ -73,29 +90,8 @@ export const HeroSection = () => {
           >
             LeetCode
           </a>
-          , or read my <ResumeButton variant="inline" />.
+          . My <ResumeButton variant="inline" /> has the rest.
         </p>
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-center gap-2.5">
-        <a href={`mailto:${EMAIL_ADDRESS}`} className="cta-pill">
-          <span>Email me</span>
-          <ArrowRight size={14} />
-        </a>
-
-        <button
-          type="button"
-          onClick={copyEmail}
-          aria-label={copied ? "Email copied" : "Copy email address"}
-          title={copied ? "Copied!" : `Copy ${EMAIL_ADDRESS}`}
-          className="tile cursor-pointer hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
-        >
-          {copied ? (
-            <Check size={15} style={{ color: "var(--success)" }} />
-          ) : (
-            <Copy size={15} />
-          )}
-        </button>
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import { ArrowUp } from "lucide-react";
 import { useLenis } from "@/context/SmoothScrollContext";
-import { EMAIL_ADDRESS } from "@/hooks/useCopyEmail";
 
 const footerLinks = [
   { label: "GitHub", href: "https://github.com/aviraltrip", external: true },
@@ -9,7 +8,6 @@ const footerLinks = [
   { label: "Résumé", href: "/assets/Resume.pdf", external: true },
   { label: "Codeforces", href: "https://codeforces.com/profile/aviraltrip", external: true },
   { label: "LeetCode", href: "https://leetcode.com/u/aviraltrip/", external: true },
-  { label: "Email", href: `mailto:${EMAIL_ADDRESS}`, external: false },
 ];
 
 export const Footer = () => {
