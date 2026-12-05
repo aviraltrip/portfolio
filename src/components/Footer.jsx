@@ -30,9 +30,6 @@ export const Footer = () => {
             <div className="text-base font-semibold text-[var(--ink)]">
               Aviral Tripathi
             </div>
-            <p className="mt-1.5 text-sm text-[var(--ink-3)] leading-relaxed">
-              Full-stack &amp; AI engineer building modern web apps, multi-agent systems, and open-source developer tools.
-            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm text-[var(--ink-2)]">
@@ -59,7 +56,7 @@ export const Footer = () => {
         </div>
 
         <div className="mt-8 border-t border-[var(--line)] pt-5 text-xs text-[var(--ink-3)]">
-          &copy; {new Date().getFullYear()} Aviral Tripathi
+          &copy; {new Date().getFullYear()} Aviral Tripathi &middot; New Delhi, India
         </div>
       </div>
     </footer>
