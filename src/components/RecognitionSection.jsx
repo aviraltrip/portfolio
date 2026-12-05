@@ -19,9 +19,9 @@ const recognitions = [
 
 export const RecognitionSection = () => {
   return (
-    <section id="recognition" className="block">
+    <section id="achievements" className="block">
       <h2 className="home-h">
-        <span className="tilde">~/</span>recognition
+        <span className="tilde">~/</span>achievements
       </h2>
 
       <div className="rows rows-tight">
