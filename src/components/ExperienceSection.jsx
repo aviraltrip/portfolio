@@ -21,8 +21,8 @@ const experiences = [
     location: "IIT Delhi",
     period: "Jul 2026 – Aug 2026",
     points: [
-      "Evaluated the Club Admin, Starter, and Player portals through manual testing and Playwright-based automation, covering end-to-end user journeys, authentication flows, permission checks, and core business logic.",
-      "Documented issues across security, UX, and workflow reliability in a consolidated QA report, helping identify product gaps before release and improve stability and user experience.",
+      "Automated E2E tests with Playwright across Admin, Starter, and Player portals (auth, RBAC, core flows).",
+      "Delivered a pre-release QA audit flagging security, UX, and reliability bugs.",
     ],
   },
 ];
