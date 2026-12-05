@@ -1,7 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const SmoothScrollContext = createContext(null);
 
@@ -17,8 +15,6 @@ export const SmoothScrollProvider = ({ children }) => {
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
       lerp: prefersReducedMotion ? 1 : 0.075,
@@ -36,13 +32,12 @@ export const SmoothScrollProvider = ({ children }) => {
       window.__lenis = lenis;
     }
 
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const updateTicker = (time) => {
-      lenis.raf(time * 1000);
+    let rafId = null;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
     };
-    gsap.ticker.add(updateTicker);
-    gsap.ticker.lagSmoothing(0);
+    rafId = requestAnimationFrame(raf);
 
     const handleAnchorClick = (e) => {
       const anchor = e.target.closest('a[href^="#"]');
@@ -68,17 +63,11 @@ export const SmoothScrollProvider = ({ children }) => {
 
     document.addEventListener("click", handleAnchorClick, { passive: false });
 
-    const handleRefresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", handleRefresh);
-    document.fonts?.ready?.then(handleRefresh);
-
-    const refreshTimer = setTimeout(handleRefresh, 200);
-
     return () => {
-      clearTimeout(refreshTimer);
-      window.removeEventListener("load", handleRefresh);
       document.removeEventListener("click", handleAnchorClick);
-      gsap.ticker.remove(updateTicker);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
       lenis.destroy();
       lenisRef.current = null;
       if (typeof window !== "undefined" && window.__lenis === lenis) {
