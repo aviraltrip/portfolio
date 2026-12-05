@@ -6,7 +6,7 @@ const repositories = [
     context: "formal verification · CLI",
     description:
       "A formal-methods toolkit for TLA+ specifications. Added human-readable output formatting, CLI versioning, and POSIX shell fixes.",
-    count: "3 merged",
+    count: "6 merged",
     merged: true,
     url: "https://github.com/LUC-AI4FM/tlakit/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
