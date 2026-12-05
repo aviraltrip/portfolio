@@ -28,7 +28,7 @@ const experiences = [
 ];
 
 export const ExperienceSection = () => {
-  const [openId, setOpenId] = useState(null);
+  const [openId, setOpenId] = useState("golfai");
 
   const toggle = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -67,24 +67,26 @@ export const ExperienceSection = () => {
                       <span>{exp.company}</span>
                       <ArrowUpRight size={13} className="text-[var(--ink-3)]" aria-hidden="true" />
                     </a>
-                    <span className="what-sub">· {exp.role}</span>
-                    {hasPoints && (
-                      <button
-                        type="button"
-                        onClick={() => toggle(exp.id)}
-                        aria-expanded={isOpen}
-                        aria-label={`Toggle ${exp.company} details`}
-                        className="inline-flex items-center justify-center rounded p-0.5 text-[var(--ink-3)] hover:text-[var(--ink)] cursor-pointer"
-                      >
-                        <ChevronDown
-                          size={15}
-                          style={{
-                            transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                            transition: "transform 0.18s ease",
-                          }}
-                        />
-                      </button>
-                    )}
+                    <span className="what-sub inline-flex items-center gap-1">
+                      <span>· {exp.role}</span>
+                      {hasPoints && (
+                        <button
+                          type="button"
+                          onClick={() => toggle(exp.id)}
+                          aria-expanded={isOpen}
+                          aria-label={`Toggle ${exp.company} details`}
+                          className="inline-flex items-center justify-center rounded-md p-1.5 -my-1 text-[var(--ink-3)] hover:text-[var(--ink)] cursor-pointer shrink-0"
+                        >
+                          <ChevronDown
+                            size={15}
+                            style={{
+                              transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                              transition: "transform 0.18s ease",
+                            }}
+                          />
+                        </button>
+                      )}
+                    </span>
                   </div>
                   <p className="text-sm text-[var(--ink-3)] mt-0.5">{exp.location}</p>
                 </div>
