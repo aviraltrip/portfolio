@@ -96,11 +96,6 @@ export const HeroSection = () => {
             <Copy size={15} />
           )}
         </button>
-
-        <span className="status-pill">
-          <span className="status-dot" aria-hidden="true" />
-          <span>Open to work · India</span>
-        </span>
       </div>
     </section>
   );
