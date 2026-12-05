@@ -1,12 +1,10 @@
 import { useRef, useState } from "react";
-import { ArrowRight, Check, Copy, Mail, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { useToast } from "@/hooks/use-toast";
-import { useCopyEmail } from "@/hooks/useCopyEmail";
 
 export const ContactSection = () => {
   const { toast } = useToast();
-  const { copied, copyEmail, email } = useCopyEmail();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useRef();
 
@@ -57,44 +55,6 @@ export const ContactSection = () => {
       <p className="text-[0.9375rem] leading-relaxed text-[var(--ink-2)] max-w-[65ch] mb-4">
         Have a project in mind or want to collaborate? I&apos;m open to work — reach out directly or send a message below.
       </p>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-        <div className="row">
-          <div className="tile">
-            <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
-          </div>
-          <div className="min-w-0">
-            <div className="text-xs text-[var(--ink-3)]">Email</div>
-            <div className="flex items-center gap-2">
-              <a href={`mailto:${email}`} className="inline-link text-sm truncate">
-                {email}
-              </a>
-              <button
-                type="button"
-                onClick={copyEmail}
-                aria-label="Copy email address"
-                className="text-[var(--ink-3)] hover:text-[var(--ink)] cursor-pointer"
-              >
-                {copied ? (
-                  <Check size={14} style={{ color: "var(--success)" }} />
-                ) : (
-                  <Copy size={14} />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="row">
-          <div className="tile">
-            <MapPin size={16} strokeWidth={1.75} aria-hidden="true" />
-          </div>
-          <div>
-            <div className="text-xs text-[var(--ink-3)]">Location</div>
-            <div className="text-sm text-[var(--ink)]">New Delhi, India</div>
-          </div>
-        </div>
-      </div>
 
       <form
         ref={form}
