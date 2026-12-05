@@ -11,7 +11,8 @@ const recognitions = [
     id: "medai-pleiades",
     title: "MedAI Hackathon",
     award: "Pleiades '26 · Winner",
-    summary: "Winner at the MedAI Hackathon, Pleiades '26.",
+    summary:
+      "Built PulsePoint (team Merge Conflict): AI OPD symptom triage analyzing vitals, voice, and lab reports under 60s with a 5-tier LightGBM severity score and RAG-grounded referrals.",
   },
 ];
 
