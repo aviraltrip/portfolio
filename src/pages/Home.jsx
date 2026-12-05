@@ -9,12 +9,11 @@ import { Footer } from "../components/Footer";
 import { NekoCat } from "../components/NekoCat";
 
 export const Home = () => {
-
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] overflow-x-hidden">
       <NekoCat />
       <Navbar />
-      <main>
+      <main className="sheet">
         <HeroSection />
         <ExperienceSection />
         <SkillsSection />
