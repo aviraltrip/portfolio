@@ -1,5 +1,16 @@
 import { ArrowUp } from "lucide-react";
 import { useLenis } from "@/context/SmoothScrollContext";
+import { EMAIL_ADDRESS } from "@/hooks/useCopyEmail";
+
+const footerLinks = [
+  { label: "GitHub", href: "https://github.com/aviraltrip", external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/aviral-tripathi-836763204/", external: true },
+  { label: "X", href: "https://x.com/AviralTrip2503", external: true },
+  { label: "Résumé", href: "/assets/Resume.pdf", external: true },
+  { label: "Codeforces", href: "https://codeforces.com/profile/aviraltrip", external: true },
+  { label: "LeetCode", href: "https://leetcode.com/u/aviraltrip/", external: true },
+  { label: "Email", href: `mailto:${EMAIL_ADDRESS}`, external: false },
+];
 
 export const Footer = () => {
   const { scrollTo } = useLenis() || {};
@@ -7,26 +18,51 @@ export const Footer = () => {
   const handleBackToTop = (e) => {
     e.preventDefault();
     if (scrollTo) {
-      scrollTo(0, { duration: 1.4 });
+      scrollTo(0, { duration: 1.2 });
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   return (
-    <footer className="mt-12 border-t border-border bg-background">
-      <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center gap-4 text-center">
-        <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} Aviral Tripathi. All rights reserved.
-        </p>
-        <a
-          href="#hero"
-          onClick={handleBackToTop}
-          className="inline-flex items-center justify-center rounded-full bg-primary/10 p-2.5 text-primary transition-[transform,background-color] duration-300 hover:bg-primary/20 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background group"
-          aria-label="Back to top"
-        >
-          <ArrowUp size={18} className="transition-transform duration-200 group-hover:-translate-y-0.5" />
-        </a>
+    <footer className="foot">
+      <div className="foot-inner">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-8">
+          <div className="max-w-[28rem]">
+            <div className="text-base font-semibold text-[var(--ink)]">
+              Aviral Tripathi
+            </div>
+            <p className="mt-1.5 text-sm text-[var(--ink-3)] leading-relaxed">
+              Full-stack &amp; AI engineer building modern web apps, multi-agent systems, and open-source developer tools.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm text-[var(--ink-2)]">
+            {footerLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className="hover:text-[var(--ink)] transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={handleBackToTop}
+              className="inline-flex items-center gap-1 text-left hover:text-[var(--ink)] transition-colors cursor-pointer"
+            >
+              <ArrowUp size={13} aria-hidden="true" />
+              <span>Top</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-[var(--line)] pt-5 text-xs text-[var(--ink-3)]">
+          &copy; {new Date().getFullYear()} Aviral Tripathi
+        </div>
       </div>
     </footer>
   );
