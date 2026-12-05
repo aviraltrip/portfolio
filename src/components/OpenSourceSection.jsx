@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitMerge, GitPullRequest } from "lucide-react";
+import { ArrowUpRight, GitMerge } from "lucide-react";
 
 const repositories = [
   {
@@ -37,15 +37,6 @@ const repositories = [
     merged: true,
     url: "https://github.com/MarcoPorcellato/logseq-matryca-parser/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
-  {
-    name: "abbreviation-maker",
-    context: "text tooling",
-    description:
-      "Utility for generating and matching abbreviations. Normalized punctuation-delimited meaning initials.",
-    count: "1 open",
-    merged: false,
-    url: "https://github.com/EricSpencer00/abbreviation-maker/pulls?q=is%3Apr+author%3Aaviraltrip",
-  },
 ];
 
 export const OpenSourceSection = () => {
@@ -65,11 +56,7 @@ export const OpenSourceSection = () => {
             className="row group !items-start"
           >
             <div className="tile group-hover:text-[var(--ink)]">
-              {repo.merged ? (
-                <GitMerge size={16} strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <GitPullRequest size={16} strokeWidth={1.75} aria-hidden="true" />
-              )}
+              <GitMerge size={16} strokeWidth={1.75} aria-hidden="true" />
             </div>
 
             <div className="min-w-0">
