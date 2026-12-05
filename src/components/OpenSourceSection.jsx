@@ -1,54 +1,50 @@
 import { ArrowUpRight, GitMerge, GitPullRequest } from "lucide-react";
 
-const contributions = [
+const repositories = [
   {
-    title: "fix(core): reject registry URLs with embedded credentials",
-    repo: "ujjwalv01/releaseproof",
-    number: 223,
-    status: "merged",
-    url: "https://github.com/ujjwalv01/releaseproof/pull/223",
+    name: "tlakit",
+    context: "formal verification · CLI",
+    description:
+      "A formal-methods toolkit for TLA+ specifications. Added human-readable output formatting, CLI versioning, and POSIX shell fixes.",
+    count: "3 merged",
+    merged: true,
+    url: "https://github.com/LUC-AI4FM/tlakit/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
   {
-    title: "fix(state): revert context and delete snapshot on step cancellation",
-    repo: "PicadoLabs/build-with-ai",
-    number: 167,
-    status: "merged",
-    url: "https://github.com/PicadoLabs/build-with-ai/pull/167",
+    name: "releaseproof",
+    context: "supply chain · core",
+    description:
+      "Release verification and provenance tool. Hardened core registry URL parsing to reject embedded credentials.",
+    count: "1 merged",
+    merged: true,
+    url: "https://github.com/ujjwalv01/releaseproof/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
   {
-    title: "feat: add human-readable __str__ format for CheckResult and Trace (#61)",
-    repo: "LUC-AI4FM/tlakit",
-    number: 71,
-    status: "merged",
-    url: "https://github.com/LUC-AI4FM/tlakit/pull/71",
+    name: "build-with-ai",
+    context: "AI workflows · state",
+    description:
+      "AI-assisted application builder. Fixed workflow state handling to revert context and clean up snapshots on step cancellation.",
+    count: "1 merged",
+    merged: true,
+    url: "https://github.com/PicadoLabs/build-with-ai/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
   {
-    title: "fix: add --version option to CLI",
-    repo: "LUC-AI4FM/tlakit",
-    number: 99,
-    status: "merged",
-    url: "https://github.com/LUC-AI4FM/tlakit/pull/99",
+    name: "logseq-matryca-parser",
+    context: "knowledge graph · tests",
+    description:
+      "Parser for Logseq graphs and structured notes. Added an offline smoke test suite for the demo runner.",
+    count: "1 merged",
+    merged: true,
+    url: "https://github.com/MarcoPorcellato/logseq-matryca-parser/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
   {
-    title: "test(examples): add offline smoke test for run_demo.py (#136)",
-    repo: "MarcoPorcellato/logseq-matryca-parser",
-    number: 146,
-    status: "merged",
-    url: "https://github.com/MarcoPorcellato/logseq-matryca-parser/pull/146",
-  },
-  {
-    title: "fix: simplify check.sh using POSIX shell parameter expansion",
-    repo: "LUC-AI4FM/tlakit",
-    number: 115,
-    status: "merged",
-    url: "https://github.com/LUC-AI4FM/tlakit/pull/115",
-  },
-  {
-    title: "fix: normalize punctuation-delimited meaning initials",
-    repo: "EricSpencer00/abbreviation-maker",
-    number: 7,
-    status: "open",
-    url: "https://github.com/EricSpencer00/abbreviation-maker/pull/7",
+    name: "abbreviation-maker",
+    context: "text tooling",
+    description:
+      "Utility for generating and matching abbreviations. Normalized punctuation-delimited meaning initials.",
+    count: "1 open",
+    merged: false,
+    url: "https://github.com/EricSpencer00/abbreviation-maker/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
 ];
 
@@ -59,41 +55,39 @@ export const OpenSourceSection = () => {
         <span className="tilde">~/</span>open-source
       </h2>
 
-      <div className="rows rows-tight">
-        {contributions.map((pr) => {
-          const isMerged = pr.status === "merged";
-          return (
-            <a
-              key={`${pr.repo}-${pr.number}`}
-              href={pr.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="row group"
-            >
-              <div className="tile group-hover:text-[var(--ink)]">
-                {isMerged ? (
-                  <GitMerge size={16} strokeWidth={1.75} aria-hidden="true" />
-                ) : (
-                  <GitPullRequest size={16} strokeWidth={1.75} aria-hidden="true" />
-                )}
-              </div>
+      <div className="rows">
+        {repositories.map((repo) => (
+          <a
+            key={repo.name}
+            href={repo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="row group !items-start"
+          >
+            <div className="tile group-hover:text-[var(--ink)]">
+              {repo.merged ? (
+                <GitMerge size={16} strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <GitPullRequest size={16} strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </div>
 
-              <div className="min-w-0">
-                <div className="what truncate group-hover:underline underline-offset-4 decoration-[var(--line-strong)]">
-                  {pr.title}
-                </div>
-                <p className="text-sm text-[var(--ink-3)] mt-0.5">
-                  {pr.repo} · #{pr.number}
-                </p>
+            <div className="min-w-0">
+              <div className="what group-hover:underline underline-offset-4 decoration-[var(--line-strong)]">
+                <span>{repo.name}</span>
+                <span className="what-sub"> · {repo.context}</span>
               </div>
+              <p className="mt-1 text-[0.9375rem] leading-relaxed text-[var(--ink-2)]">
+                {repo.description}
+              </p>
+            </div>
 
-              <div className="when inline-flex items-center gap-1.5">
-                <span>{pr.status}</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </div>
-            </a>
-          );
-        })}
+            <div className="when inline-flex items-center gap-1 pt-0.5">
+              <span>{repo.count}</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </div>
+          </a>
+        ))}
       </div>
     </section>
   );
