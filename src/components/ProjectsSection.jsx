@@ -13,7 +13,7 @@ const projects = [
     id: 1,
     title: "ResQRoute",
     description:
-      "Real-time emergency coordination platform featuring AI-triaged distress messages, Dijkstra evacuation pathfinding, and Twilio dispatching.",
+      "Real-time emergency coordination platform that triages distress messages, computes evacuation routes, and dispatches alerts.",
     tags: ["Next.js", "TypeScript", "AI Triage", "Twilio"],
     demoUrl: "https://res-q-route-psi.vercel.app/",
     githubUrl: "https://github.com/aviraltrip/ResQRoute",
@@ -24,7 +24,7 @@ const projects = [
     id: 5,
     title: "Son of Aviral - CP Coach",
     description:
-      "Multi-agent Codeforces coach that analyzes submission history to target weak tags, delivers spoiler-free 3-tier hints, and runs sandboxed judging with differential fuzzing.",
+      "Multi-agent Codeforces coach that targets weak tags from your submission history, gives 3-tier hints, and verifies solutions in a sandbox.",
     tags: ["LangGraph", "Python", "Gemini", "Streamlit"],
     demoUrl: "https://son-of-aviral-cp-coach.streamlit.app/",
     githubUrl: "https://github.com/aviraltrip/Son-of-Aviral-CP-Coach",
@@ -35,7 +35,7 @@ const projects = [
     id: 2,
     title: "PulsePoint - AI Family Health Network",
     description:
-      "Clinical triage system pairing LightGBM classifier with SHAP explanations, LoRA-tuned Llama 3.1, and medical RAG search guidelines.",
+      "Clinical triage system scoring OPD severity under 60s with explainable risk factors and specialist referral matching.",
     tags: ["Python", "FastAPI", "LightGBM", "RAG"],
     demoUrl: "https://pulsepoint-zeta.vercel.app/",
     githubUrl: "https://github.com/aviraltrip/AIML-MedAI",
@@ -46,7 +46,7 @@ const projects = [
     id: 3,
     title: "Clash Royale ML Deck Predictor",
     description:
-      "ML-powered deck analyzer predicting card win rates against live meta using an MLP classifier and Wilson cardswap recommendations.",
+      "Deck analyzer predicting card win rates against the live meta and recommending higher-synergy card swaps.",
     tags: ["Python", "Scikit-Learn", "MLP"],
     demoUrl: "https://cr-analytics-five.vercel.app/",
     githubUrl: "https://github.com/aviraltrip/CR_ML_Analytics",
@@ -57,7 +57,7 @@ const projects = [
     id: 4,
     title: "URL Shortener",
     description:
-      "Production-oriented URL shortener built with Go and Fiber, using PostgreSQL for link metadata and Redis for caching, rate limiting, and click tracking.",
+      "High-throughput URL shortener with cached redirects, sliding-window rate limiting, and click analytics.",
     tags: ["Go", "Fiber", "PostgreSQL", "Redis"],
     githubUrl: "https://github.com/aviraltrip/URL-Shortener",
     image: "/projects/url-shortener.webp",

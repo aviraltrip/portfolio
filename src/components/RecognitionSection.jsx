@@ -5,7 +5,7 @@ const recognitions = [
     title: "Hack Karnataka",
     award: "Winner",
     summary:
-      "Built HealthDesk: a hybrid telemedicine platform for live Jitsi/STOMP consultations and async audio care, combining Next.js, Express/MongoDB, and AssemblyAI.",
+      "Won 1st place for HealthDesk, a hybrid telemedicine platform supporting live video consults and async audio care.",
   },
   {
     id: "medai-pleiades",
@@ -13,7 +13,7 @@ const recognitions = [
     title: "MedAI Hackathon",
     award: "Pleiades '26 · Winner",
     summary:
-      "Built PulsePoint: AI OPD symptom triage analyzing vitals, voice, and lab reports under 60s with a 5-tier LightGBM severity score and RAG-grounded referrals.",
+      "Won 1st place for PulsePoint, an under-60s AI OPD triage system with 5-tier severity scoring.",
   },
 ];
 
