@@ -88,13 +88,6 @@ export const OpenSourceSection = () => {
               </div>
 
               <div className="when inline-flex items-center gap-1.5">
-                {isMerged && (
-                  <span
-                    className="inline-block h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: "var(--success)" }}
-                    aria-hidden="true"
-                  />
-                )}
                 <span>{pr.status}</span>
                 <ArrowUpRight size={13} aria-hidden="true" />
               </div>
