@@ -3,17 +3,17 @@ const recognitions = [
     id: "hack-karnataka",
     index: "01",
     title: "Hack Karnataka",
-    award: "Winner",
+    award: "Track Winner",
     summary:
-      "Won 1st place for HealthDesk, a hybrid telemedicine platform supporting live video consults and async audio care.",
+      "Track winner for HealthDesk, a hybrid telemedicine platform supporting live video consults and async audio care.",
   },
   {
     id: "medai-pleiades",
     index: "02",
     title: "MedAI Hackathon",
-    award: "Pleiades '26 · Winner",
+    award: "Pleiades '26 · Track Winner",
     summary:
-      "Won 1st place for PulsePoint, an under-60s AI OPD triage system with 5-tier severity scoring.",
+      "Track winner for PulsePoint, an under-60s AI OPD triage system with 5-tier severity scoring.",
   },
 ];
 
