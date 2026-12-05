@@ -5,7 +5,8 @@ const recognitions = [
     id: "hack-karnataka",
     title: "Hack Karnataka",
     award: "Winner",
-    summary: "Winner at the Hack Karnataka hackathon.",
+    summary:
+      "Built HealthDesk: a hybrid telemedicine platform for live Jitsi/STOMP consultations and async audio care, combining Next.js, Express/MongoDB, AssemblyAI, and FastAPI RAG/ML.",
   },
   {
     id: "medai-pleiades",
