@@ -59,6 +59,7 @@ export const ContactSection = () => {
       <form
         ref={form}
         onSubmit={handleSubmit}
+        className="space-y-3"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -100,14 +101,14 @@ export const ContactSection = () => {
             required
             rows={3}
             placeholder="Write your message..."
-            className="w-full resize-none rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--line-strong)] focus:outline-none"
+            className="block w-full resize-none rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:border-[var(--line-strong)] focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cta-pill mt-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          className="cta-pill cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <span>{isSubmitting ? "Sending..." : "Send message"}</span>
           <ArrowRight size={14} />
