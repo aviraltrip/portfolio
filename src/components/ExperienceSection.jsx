@@ -96,8 +96,8 @@ export const ExperienceSection = () => {
 
               {hasPoints && isOpen && (
                 <ul className="exp-points">
-                  {exp.points.map((point, idx) => (
-                    <li key={idx}>{point}</li>
+                  {exp.points.map((point) => (
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
               )}
