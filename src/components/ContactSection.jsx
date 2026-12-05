@@ -53,7 +53,7 @@ export const ContactSection = () => {
       </h2>
 
       <p className="text-[0.9375rem] leading-relaxed text-[var(--ink-2)] max-w-[65ch] mb-4">
-        Have a project in mind or want to collaborate? I&apos;m open to work — reach out directly or send a message below.
+        Have a project in mind or want to collaborate? I&apos;m open to work.
       </p>
 
       <form
