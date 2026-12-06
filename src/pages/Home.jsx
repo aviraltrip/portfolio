@@ -1,5 +1,6 @@
 import { Navbar } from "../components/Navbar";
 import { HeroSection } from "../components/HeroSection";
+import { GitHubHeatmap } from "../components/GitHubHeatmap";
 import { ExperienceSection } from "../components/ExperienceSection";
 import { SkillsSection } from "../components/SkillsSection";
 import { ProjectsSection } from "../components/ProjectsSection";
@@ -16,6 +17,7 @@ export const Home = () => {
       <Navbar />
       <main className="sheet">
         <HeroSection />
+        <GitHubHeatmap />
         <ExperienceSection />
         <SkillsSection />
         <ProjectsSection />
