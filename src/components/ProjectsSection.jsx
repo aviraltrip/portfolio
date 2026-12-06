@@ -156,7 +156,7 @@ export const ProjectsSection = () => {
                       src={project.image}
                       alt={`${project.title} preview`}
                       loading="lazy"
-                      className="aspect-video w-full object-cover object-top"
+                      className="block h-auto w-full"
                     />
                   </div>
                 </div>
