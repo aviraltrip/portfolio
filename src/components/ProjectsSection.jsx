@@ -156,6 +156,7 @@ export const ProjectsSection = () => {
                       src={project.image}
                       alt={`${project.title} preview`}
                       loading="lazy"
+                      decoding="async"
                       className="block h-auto w-full"
                     />
                   </div>
