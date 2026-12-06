@@ -151,7 +151,7 @@ export const ProjectsSection = () => {
 
               {project.image && isPreviewOpen && (
                 <div className="row-note mt-3">
-                  <div className="overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
+                  <div className="max-w-xl overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
                     <img
                       src={project.image}
                       alt={`${project.title} preview`}
