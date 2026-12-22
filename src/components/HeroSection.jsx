@@ -71,15 +71,6 @@ export const HeroSection = () => {
             className="inline-link"
           >
             X
-          </a>
-          ,{" "}
-          <a
-            href="https://codeforces.com/profile/aviraltrip"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-link"
-          >
-            Codeforces
           </a>{" "}
           and{" "}
           <a

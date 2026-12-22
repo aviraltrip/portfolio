@@ -6,7 +6,6 @@ const footerLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/aviral-tripathi-836763204/", external: true },
   { label: "X", href: "https://x.com/AviralTrip2503", external: true },
   { label: "Résumé", href: "/assets/Resume.pdf", external: true },
-  { label: "Codeforces", href: "https://codeforces.com/profile/aviraltrip", external: true },
   { label: "LeetCode", href: "https://leetcode.com/u/aviraltrip/", external: true },
 ];
 
