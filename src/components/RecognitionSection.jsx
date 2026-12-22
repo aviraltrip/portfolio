@@ -15,6 +15,22 @@ const recognitions = [
     summary:
       "Track winner for PulsePoint, an under-60s AI OPD triage system with 5-tier severity scoring.",
   },
+  {
+    id: "top10-finisher",
+    index: "03",
+    title: "QuantumArena 1.0 & Cepheus 2.0",
+    award: "Top 10 Finisher",
+    summary:
+      "Placed in the top 10 across both competitive hackathons.",
+  },
+  {
+    id: "leetcode",
+    index: "04",
+    title: "LeetCode",
+    award: "350+ Problems Solved",
+    summary:
+      "Regular contest participant focused on data structures and algorithms.",
+  },
 ];
 
 export const RecognitionSection = () => {

@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import {
   ClashRoyaleLogo,
   CpCoachLogo,
+  JobQueueLogo,
   PulsePointLogo,
   ResQRouteLogo,
   UrlShortenerLogo,
@@ -10,11 +11,20 @@ import {
 
 const projects = [
   {
+    id: 6,
+    title: "Go Distributed Job Queue",
+    description:
+      "Asynchronous job queue with concurrent workers, at-least-once delivery, exponential backoff with jitter, replayable DLQ, and atomic Redis idempotency.",
+    tags: ["Go", "Redis Streams", "Consumer Groups", "Docker Compose"],
+    githubUrl: "https://github.com/aviraltrip/go-distributed-job-queue",
+    logo: JobQueueLogo,
+  },
+  {
     id: 1,
     title: "ResQRoute",
     description:
-      "Real-time emergency coordination platform that triages distress messages, computes evacuation routes, and dispatches alerts.",
-    tags: ["Next.js", "TypeScript", "AI Triage", "Twilio"],
+      "Emergency coordination platform with Dijkstra evacuation routing, 90%+ multilingual speech-to-triage accuracy, and sub-3s Twilio SMS/voice dispatch.",
+    tags: ["Next.js 15", "TypeScript", "Prisma", "Twilio"],
     demoUrl: "https://res-q-route-psi.vercel.app/",
     githubUrl: "https://github.com/aviraltrip/ResQRoute",
     image: "/projects/resqroute.webp",
@@ -35,8 +45,8 @@ const projects = [
     id: 2,
     title: "PulsePoint - AI Family Health Network",
     description:
-      "Clinical triage system scoring OPD severity under 60s with explainable risk factors and specialist referral matching.",
-    tags: ["Python", "FastAPI", "LightGBM", "RAG"],
+      "6-stage clinical triage pipeline (91–93% accuracy) combining LightGBM with SHAP, WHO/MOHFW RAG, Llama 3.1 LoRA interviewing, and lab OCR.",
+    tags: ["Python", "FastAPI", "LightGBM", "Llama 3.1 LoRA", "RAG"],
     demoUrl: "https://pulsepoint-zeta.vercel.app/",
     githubUrl: "https://github.com/aviraltrip/AIML-MedAI",
     image: "/projects/pulsepoint.webp",

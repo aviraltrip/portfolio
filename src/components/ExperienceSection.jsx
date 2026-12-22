@@ -10,25 +10,30 @@ const experiences = [
     logo: "/nyrock-icon.png",
     location: "Remote",
     period: "Sep 2026 – Present",
-    points: [],
+    points: [
+      "Built a bilingual (Kannada/English) multi-tenant government school platform with Next.js, TypeScript, Drizzle ORM, and Neon PostgreSQL.",
+      "Implemented three-layer RBAC/ABAC access control, Karnataka CCE grading, audit logging, and statutory SATS/certificate generation.",
+      "Developed the mobile-first homepage for The WOW Tower (Dubai) using Next.js 15, GSAP, Lenis, Zod lead-capture API, GTM, and JSON-LD SEO.",
+      "Researched event venue and salon industries and delivered a tiered competitor feature analysis to the CEO.",
+    ],
   },
   {
     id: "golfai",
     company: "GolfAI",
-    role: "Software Testing & QA",
+    role: "Software Testing & QA Intern",
     url: "https://www.golfai.in/",
     logo: "/golfai-icon.png",
     location: "IIT Delhi",
     period: "Jul 2026 – Aug 2026",
     points: [
-      "Automated E2E tests with Playwright across Admin, Starter, and Player portals (auth, RBAC, core flows).",
-      "Delivered a pre-release QA audit flagging security, UX, and reliability bugs.",
+      "Tested Club Admin, Starter, and Player portals manually and with Playwright across auth, permissions, and core business logic.",
+      "Delivered a consolidated QA report on security, UX, and workflow reliability issues before release.",
     ],
   },
 ];
 
 export const ExperienceSection = () => {
-  const [openId, setOpenId] = useState("golfai");
+  const [openId, setOpenId] = useState("nyrock");
 
   const toggle = (id) => {
     setOpenId((prev) => (prev === id ? null : id));

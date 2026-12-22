@@ -106,3 +106,23 @@ export const UrlShortenerLogo = ({ className = "h-7 w-7" }) => (
     />
   </svg>
 );
+
+export const JobQueueLogo = ({ className = "h-7 w-7" }) => (
+  <svg
+    viewBox="0 0 28 28"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <rect x="5" y="7" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.9" />
+    <rect x="5" y="15" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.9" />
+    <path
+      d="M13.5 10H22.5M13.5 18H22.5"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+    <circle cx="20.5" cy="10" r="2" fill="#06b6d4" />
+  </svg>
+);

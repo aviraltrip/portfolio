@@ -1,35 +1,59 @@
-import { Layout, Server, Wrench } from "lucide-react";
+import { Cpu, Layout, Server, Wrench } from "lucide-react";
 
 const skillGroups = [
   {
     id: "backend",
-    title: "Backend & AI",
+    title: "Backend & Databases",
     icon: Server,
     items: [
+      "Go",
       "Python",
       "FastAPI",
       "Node.js",
       "Express.js",
-      "Go",
-      "LangChain",
-      "LangGraph",
+      "Gorilla Mux",
       "PostgreSQL",
+      "MySQL",
       "MongoDB",
       "Redis",
       "Prisma",
     ],
   },
   {
-    id: "tools",
-    title: "Tools & Testing",
-    icon: Wrench,
-    items: ["Git/GitHub", "Playwright", "Postman", "Vercel", "VS Code"],
+    id: "ai-ml",
+    title: "AI & ML",
+    icon: Cpu,
+    items: [
+      "RAG",
+      "LangGraph",
+      "Gemini",
+      "OpenRouter",
+      "LightGBM",
+      "LoRA Fine-tuning",
+    ],
   },
   {
     id: "frontend",
     title: "Frontend",
     icon: Layout,
-    items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+    items: ["TypeScript", "JavaScript", "React.js", "Next.js", "Tailwind CSS", "HTML", "CSS"],
+  },
+  {
+    id: "tools",
+    title: "Languages & Tools",
+    icon: Wrench,
+    items: [
+      "C",
+      "C++",
+      "SQL",
+      "Git",
+      "GitHub",
+      "Docker",
+      "Playwright",
+      "Postman",
+      "Vercel",
+      "Hugging Face Spaces",
+    ],
   },
 ];
 
