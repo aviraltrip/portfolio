@@ -2,6 +2,15 @@ import { ArrowUpRight, GitMerge } from "lucide-react";
 
 const repositories = [
   {
+    name: "byward",
+    context: "MCP auth gateway · security",
+    description:
+      "OAuth 2.1 / OIDC authentication gateway for MCP servers in Go. Dropped upstream origin-scoped reporting and browser policy headers in the relay with test coverage.",
+    count: "1 merged",
+    merged: true,
+    url: "https://github.com/byward-dev/byward/pulls?q=is%3Apr+author%3Aaviraltrip",
+  },
+  {
     name: "tlakit",
     context: "formal verification · CLI",
     description:
@@ -9,15 +18,6 @@ const repositories = [
     count: "6 merged",
     merged: true,
     url: "https://github.com/LUC-AI4FM/tlakit/pulls?q=is%3Apr+author%3Aaviraltrip",
-  },
-  {
-    name: "releaseproof",
-    context: "supply chain · core",
-    description:
-      "Release verification and provenance tool. Hardened core registry URL parsing to reject embedded credentials.",
-    count: "1 merged",
-    merged: true,
-    url: "https://github.com/ujjwalv01/releaseproof/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
   {
     name: "build-with-ai",
@@ -37,14 +37,34 @@ const repositories = [
     merged: true,
     url: "https://github.com/MarcoPorcellato/logseq-matryca-parser/pulls?q=is%3Apr+author%3Aaviraltrip",
   },
+  {
+    name: "falseFighter",
+    context: "file integrity · Go tests",
+    description:
+      "File integrity monitoring in pure Go. Added table-driven unit tests covering Diff edge cases for created, deleted, and modified records.",
+    count: "1 merged",
+    merged: true,
+    url: "https://github.com/msakhraoui/falseFighter/pulls?q=is%3Apr+author%3Aaviraltrip",
+  },
 ];
 
 export const OpenSourceSection = () => {
   return (
     <section id="open-source" className="block">
-      <h2 className="home-h">
-        <span className="tilde">~/</span>open-source
-      </h2>
+      <div className="flex items-baseline justify-between gap-4 mb-5">
+        <h2 className="home-h !mb-0">
+          <span className="tilde">~/</span>open-source
+        </h2>
+        <a
+          href="https://github.com/pulls?q=is%3Apr+author%3Aaviraltrip+is%3Amerged"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="when inline-flex items-center gap-1 hover:text-[var(--ink)] transition-colors"
+        >
+          <span>15+ PRs merged</span>
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      </div>
 
       <div className="rows">
         {repositories.map((repo) => (

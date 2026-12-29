@@ -24,7 +24,8 @@ export const HeroSection = () => {
       <div className="lede space-y-3">
         <p>
           I build modern web apps, multi-agent systems, and the tools around them. I enjoy working
-          across full-stack engineering, LLM workflows, and contributing to open-source projects.
+          across full-stack engineering, LLM workflows, and contributing to open-source projects
+          (15+ PRs merged).
         </p>
         <p>
           <span className="inline-flex items-center gap-1.5">
